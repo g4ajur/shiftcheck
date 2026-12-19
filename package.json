@@ -1,0 +1,29 @@
+{
+  "name": "shiftcheck",
+  "version": "0.1.0",
+  "description": "Late-login and no-show checks for delivery and driver fleets: compare shift starts with login times, apply grace periods and penalty rules, and summarise by rider, zone and day. Library and CLI.",
+  "keywords": ["fleet", "delivery", "riders", "drivers", "shifts", "attendance", "late", "penalty", "csv", "cli"],
+  "license": "MIT",
+  "author": "Ajur (aju.ae)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": { "shiftcheck": "./dist/cli.js" },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "tsc -p tsconfig.json && node --test \".test-build/test/*.test.js\"",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
