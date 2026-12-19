@@ -19,7 +19,7 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "test": "tsc -p tsconfig.json && node --test \".test-build/test/*.test.js\"",
+    "test": "tsc -p tsconfig.json && node --test .test-build/test/*.test.js",
     "prepublishOnly": "npm test && npm run build"
   },
   "devDependencies": {
